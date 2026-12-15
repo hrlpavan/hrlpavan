@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="196" viewBox="0 0 980 196" fill="none">
+  <defs>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, sans-serif; }
+    </style>
+    <radialGradient id="hMesh1" cx="0.86" cy="0.18" r="0.62">
+      <stop offset="0%" stop-color="#B8DCFF" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#F5F7FB" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="hMesh2" cx="0.12" cy="0.88" r="0.58">
+      <stop offset="0%" stop-color="#D6EAFF" stop-opacity="0.70"/>
+      <stop offset="100%" stop-color="#F5F7FB" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hBlue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0A84FF"/>
+      <stop offset="55%" stop-color="#0071E3"/>
+      <stop offset="100%" stop-color="#004AA8"/>
+    </linearGradient>
+    <clipPath id="hClip"><rect width="980" height="196" rx="26"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#hClip)">
+    <rect width="980" height="196" fill="#F5F7FB"/>
+    <rect width="980" height="196" fill="url(#hMesh1)"/>
+    <rect width="980" height="196" fill="url(#hMesh2)"/>
+
+    <rect x="16" y="16" width="948" height="164" rx="20" fill="rgba(255, 255, 255, 0.80)" stroke="rgba(255, 255, 255, 0.94)" stroke-width="1.2"/>
+
+    <!-- Top Left Identity -->
+    <text x="42" y="54" font-size="11" font-weight="700" letter-spacing="1.1" fill="#0066D6">SYSTEMS ARCHITECT · HRL INTERNATIONAL</text>
+    <text x="42" y="92" font-size="32" font-weight="700" letter-spacing="-0.8" fill="#16181D">Pavan Kumar S <tspan font-size="18" font-weight="500" fill="#5E636E">@hrlpavan</tspan></text>
+
+    <!-- Top Right Verified Capsule -->
+    <rect x="742" y="42" width="196" height="32" rx="16" fill="rgba(255, 255, 255, 0.86)" stroke="rgba(0, 32, 80, 0.08)" stroke-width="1"/>
+    <circle cx="760" cy="58" r="4.5" fill="#30D158"/>
+    <text x="772" y="62.5" font-size="12" font-weight="600" fill="#16181D">Verified: Pavan Kumar S</text>
+
+    <!-- Bottom Apple Liquid Glass Capsule Pills -->
+    <rect x="42" y="122" width="192" height="34" rx="17" fill="url(#hBlue)"/>
+    <text x="138" y="143.5" font-size="12.5" font-weight="600" text-anchor="middle" fill="#FFFFFF">GitLab Level 4 · 11,371 pts</text>
+
+    <rect x="246" y="122" width="166" height="34" rx="17" fill="rgba(255, 255, 255, 0.86)" stroke="rgba(0, 32, 80, 0.08)" stroke-width="1"/>
+    <text x="329" y="143.5" font-size="12.5" font-weight="600" text-anchor="middle" fill="#16181D">132-Day Active Streak</text>
+
+    <rect x="424" y="122" width="218" height="34" rx="17" fill="rgba(255, 255, 255, 0.86)" stroke="rgba(0, 32, 80, 0.08)" stroke-width="1"/>
+    <text x="533" y="143.5" font-size="12.5" font-weight="600" text-anchor="middle" fill="#16181D">GitLab Highlight · Oct 2026</text>
+
+    <rect x="654" y="122" width="214" height="34" rx="17" fill="rgba(255, 255, 255, 0.86)" stroke="rgba(0, 32, 80, 0.08)" stroke-width="1"/>
+    <text x="761" y="143.5" font-size="12.5" font-weight="600" text-anchor="middle" fill="#16181D">41 Merged MRs · 4,302 Contrib</text>
+  </g>
+</svg>

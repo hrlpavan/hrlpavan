@@ -1,15 +1,17 @@
-# Pavan Kumar S (`@hrlpavan`)
+<div align="center">
+  <a href="https://github.com/hrlpavan">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/hrlpavan/hrlpavan/main/assets/apple-profile-header-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/hrlpavan/hrlpavan/main/assets/apple-profile-header-light.svg" />
+      <img src="https://raw.githubusercontent.com/hrlpavan/hrlpavan/main/assets/apple-profile-header-light.svg" alt="Pavan Kumar S — Systems Architect" width="980" />
+    </picture>
+  </a>
+</div>
 
-[![GitLab Contributor Scorecard](https://contributors.gitlab.com/users/hrlpavan/banner.svg)](https://contributors.gitlab.com/users/hrlpavan)
+**AI Systems Chief Architect @ [HRL International Pvt. Ltd.](https://hrlpavan.github.io/hrl-international-website-/)** · **GitLab Level 4 Community Contributor (`11,371 pts` · `41 Merged MRs`)**  
+Architecting high-throughput distributed backends, polyglot AI agent runtimes, and GPU-accelerated inference systems.
 
-**AI Systems Chief Architect @ [HRL International Pvt. Ltd.](https://hrlpavan.github.io/hrl-international-website-/)** · **GitLab Level 3 Community Contributor**  
-*Architecting high-throughput distributed backends, polyglot AI agent runtimes, and GPU-accelerated inference systems.*
-
-[![Community Highlight](https://img.shields.io/badge/GitLab_Community-Featured_Highlight_(Oct_2026)-6B4FBB?style=for-the-badge&logo=gitlab&logoColor=white)](https://gitlab.com/hrlpavan)
-[![GitLab Profile](https://img.shields.io/badge/GitLab-@hrlpavan-FCA121?style=for-the-badge&logo=gitlab&logoColor=black)](https://gitlab.com/hrlpavan)
-[![Daily Streak](https://img.shields.io/badge/Daily_Streak-132_Days_(Active)-FFD700?style=for-the-badge&logo=githubactions&logoColor=black)](https://github.com/hrlpavan)
-[![Corporate Motto](https://img.shields.io/badge/HRL_International-We_Can_Do_Everything_Related_To_Software_Sector_Without_Any_Excuses!-D1002D?style=for-the-badge)](https://hrlpavan.github.io/hrl-international-website-/)
-[![HR Verification](https://img.shields.io/badge/Candidate_Verification-Pavan_Kumar_S-00C853?style=for-the-badge&logo=checkmarx&logoColor=white)](https://github.com/hrlpavan/pavan-kumar-s-identity-verification)
+[GitLab Profile](https://gitlab.com/hrlpavan) · [Contributor Scorecard](https://contributors.gitlab.com/users/hrlpavan) · [HRL International](https://hrlpavan.github.io/hrl-international-website-/) · [HR Verification](https://github.com/hrlpavan/pavan-kumar-s-identity-verification)
 
 ---
 
@@ -96,11 +98,11 @@ I operate on an **async-first, handbook-driven** workflow aligned with GitLab's 
 
 | Engineering Domain | Core Technical Deliverable & Architecture | Measurable Impact & Verification |
 | :--- | :--- | :--- |
-| **Upstream AI Platform Safety** | **GitLab AI Gateway (`ai-assist`):** Authored MR [`!7641`](https://gitlab.com/gitlab-org/modelops/applied-ml/code-suggestions/ai-assist/-/merge_requests/7641) (Runaway Agent Loop Prevention) and [Architecture Design Document (ADD)](ADD_DETERMINISTIC_TOOL_CALL_GUARDRAILS.md). | **Level 3 GitLab Community Contributor** · Featured in **GitLab Community Highlights (Oct 2026)** for mission-critical reliability work. |
+| **Upstream AI Platform Safety** | **GitLab AI Gateway (`ai-assist`):** Authored MR [`!7641`](https://gitlab.com/gitlab-org/modelops/applied-ml/code-suggestions/ai-assist/-/merge_requests/7641) (Runaway Agent Loop Prevention) and [Architecture Design Document (ADD)](ADD_DETERMINISTIC_TOOL_CALL_GUARDRAILS.md). | **Level 4 GitLab Community Contributor (`11,371 pts`, `41` merged MRs)** · Featured in **GitLab Community Highlights (Oct 2026)**. |
 | **High-Performance Computing** | **Bare-Metal C++20 / CUDA 12.6 Runtimes:** Custom GPU memory allocators, execution graphs, and DaVinci Resolve OpenFX GPU plugin (`ai-cinematic-haze-ofx`). | Preserved **12-bit ACEScc sensor dynamic range** with zero color clipping; native macOS Apple Silicon Metal & NVIDIA CUDA compute kernels. |
 | **Production Hardware & ASIC** | **TinyFC20 Rev C1 & CMOS 130nm ASIC:** Authored production KiCad/Allegro hardware package for STM32F405 quadcopter flight controller and 8-bit ALU layout. | **0 DRC errors**, complete manufacturing BOM, Betaflight target definition, and verified ASIC cell layout in KLayout. |
 | **Algorithmic & Systems Optimization** | **`InvigiMatrix` Combinatorial Solver:** Built NP-hard Constraint Satisfaction Problem (CSP) backtracking solver and $k$-means clustering ($k=3$). | **Zero third-party framework overhead:** Pure `node:http` & `better-sqlite3` ACID transactions; zero-collision room/faculty scheduling under strict constraints. |
-| **Continuous Velocity & Reliability** | **Autonomous CI/CD & Telemetry:** 4,303+ contributions in 2026, **132-day uninterrupted daily streak**, automated every 4 hours via GitHub Actions. | **100% On-Time Execution** across dual GitHub & GitLab git infrastructures with zero credentials leakage. |
+| **Continuous Velocity & Reliability** | **Autonomous CI/CD & Telemetry:** 4,302 contributions in 12M, **132-day uninterrupted daily streak**, automated via GitHub Actions. | **100% On-Time Execution** across dual GitHub & GitLab git infrastructures with zero credentials leakage. |
 
 ---
 

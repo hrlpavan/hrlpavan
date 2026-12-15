@@ -263,6 +263,88 @@ def render_svg(stats, dark=False):
     return svg
 
 
+def render_header_svg(stats, dark=False):
+    user = stats["data"]["user"]
+    cc = user["contributionsCollection"]
+    cal = cc["contributionCalendar"]
+    total_contrib = cal["totalContributions"]
+    active_streak, _, _ = compute_streaks(cal["weeks"])
+
+    if dark:
+        bg_base = "#090C12"
+        mesh_a, mesh_b = "#0F294A", "#0A3A70"
+        card_fill = "rgba(26, 31, 42, 0.72)"
+        card_stroke = "rgba(255, 255, 255, 0.14)"
+        pill_fill = "rgba(255, 255, 255, 0.08)"
+        pill_stroke = "rgba(255, 255, 255, 0.18)"
+        ink_primary = "#F5F5F7"
+        ink_secondary = "#A1A6B3"
+        accent = "#389CFF"
+    else:
+        bg_base = "#F5F7FB"
+        mesh_a, mesh_b = "#D6EAFF", "#B8DCFF"
+        card_fill = "rgba(255, 255, 255, 0.80)"
+        card_stroke = "rgba(255, 255, 255, 0.94)"
+        pill_fill = "rgba(255, 255, 255, 0.86)"
+        pill_stroke = "rgba(0, 32, 80, 0.08)"
+        ink_primary = "#16181D"
+        ink_secondary = "#5E636E"
+        accent = "#0066D6"
+
+    W, H = 980, 196
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" fill="none">
+  <defs>
+    <style>
+      text {{ font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, sans-serif; }}
+    </style>
+    <radialGradient id="hMesh1" cx="0.86" cy="0.18" r="0.62">
+      <stop offset="0%" stop-color="{mesh_b}" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="{bg_base}" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="hMesh2" cx="0.12" cy="0.88" r="0.58">
+      <stop offset="0%" stop-color="{mesh_a}" stop-opacity="0.70"/>
+      <stop offset="100%" stop-color="{bg_base}" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hBlue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0A84FF"/>
+      <stop offset="55%" stop-color="#0071E3"/>
+      <stop offset="100%" stop-color="#004AA8"/>
+    </linearGradient>
+    <clipPath id="hClip"><rect width="{W}" height="{H}" rx="26"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#hClip)">
+    <rect width="{W}" height="{H}" fill="{bg_base}"/>
+    <rect width="{W}" height="{H}" fill="url(#hMesh1)"/>
+    <rect width="{W}" height="{H}" fill="url(#hMesh2)"/>
+
+    <rect x="16" y="16" width="948" height="164" rx="20" fill="{card_fill}" stroke="{card_stroke}" stroke-width="1.2"/>
+
+    <!-- Top Left Identity -->
+    <text x="42" y="54" font-size="11" font-weight="700" letter-spacing="1.1" fill="{accent}">SYSTEMS ARCHITECT · HRL INTERNATIONAL</text>
+    <text x="42" y="92" font-size="32" font-weight="700" letter-spacing="-0.8" fill="{ink_primary}">Pavan Kumar S <tspan font-size="18" font-weight="500" fill="{ink_secondary}">@hrlpavan</tspan></text>
+
+    <!-- Top Right Verified Capsule -->
+    <rect x="742" y="42" width="196" height="32" rx="16" fill="{pill_fill}" stroke="{pill_stroke}" stroke-width="1"/>
+    <circle cx="760" cy="58" r="4.5" fill="#30D158"/>
+    <text x="772" y="62.5" font-size="12" font-weight="600" fill="{ink_primary}">Verified: Pavan Kumar S</text>
+
+    <!-- Bottom Apple Liquid Glass Capsule Pills -->
+    <rect x="42" y="122" width="192" height="34" rx="17" fill="url(#hBlue)"/>
+    <text x="138" y="143.5" font-size="12.5" font-weight="600" text-anchor="middle" fill="#FFFFFF">GitLab Level 4 · 11,371 pts</text>
+
+    <rect x="246" y="122" width="166" height="34" rx="17" fill="{pill_fill}" stroke="{pill_stroke}" stroke-width="1"/>
+    <text x="329" y="143.5" font-size="12.5" font-weight="600" text-anchor="middle" fill="{ink_primary}">{active_streak}-Day Active Streak</text>
+
+    <rect x="424" y="122" width="218" height="34" rx="17" fill="{pill_fill}" stroke="{pill_stroke}" stroke-width="1"/>
+    <text x="533" y="143.5" font-size="12.5" font-weight="600" text-anchor="middle" fill="{ink_primary}">GitLab Highlight · Oct 2026</text>
+
+    <rect x="654" y="122" width="214" height="34" rx="17" fill="{pill_fill}" stroke="{pill_stroke}" stroke-width="1"/>
+    <text x="761" y="143.5" font-size="12.5" font-weight="600" text-anchor="middle" fill="{ink_primary}">41 Merged MRs · {total_contrib:,} Contrib</text>
+  </g>
+</svg>'''
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--json", help="Optional cached GraphQL JSON")
@@ -275,6 +357,11 @@ def main():
         p = os.path.join(args.out_dir, name)
         with open(p, "w", encoding="utf-8") as f:
             f.write(render_svg(stats, dark=dark))
+        print("Wrote", p)
+    for dark, name in [(False, "apple-profile-header-light.svg"), (True, "apple-profile-header-dark.svg")]:
+        p = os.path.join(args.out_dir, name)
+        with open(p, "w", encoding="utf-8") as f:
+            f.write(render_header_svg(stats, dark=dark))
         print("Wrote", p)
 
 
