@@ -42,14 +42,18 @@ def sync_once(force_pulse: bool = False) -> bool:
     if code != 0:
         print(f"[WARN] git pull --rebase warning: {out}", file=sys.stderr)
 
-    # 2. Run update_daily_streak.py
-    updater_script = ROOT / "scripts" / "update_daily_streak.py"
-    if updater_script.exists():
-        code, out = run_cmd([sys.executable, str(updater_script)])
-        if code == 0:
-            print(f"[OK] Telemetry updater completed: {out}")
-        else:
-            print(f"[WARN] Telemetry updater exited with code {code}: {out}", file=sys.stderr)
+    # 2. Run update_daily_streak.py and generate_apple_telemetry.py
+    for script_name, extra_args in [
+        ("update_daily_streak.py", []),
+        ("generate_apple_telemetry.py", ["--out-dir", str(ROOT / "assets")]),
+    ]:
+        script_path = ROOT / "scripts" / script_name
+        if script_path.exists():
+            code, out = run_cmd([sys.executable, str(script_path), *extra_args])
+            if code == 0:
+                print(f"[OK] {script_name} completed: {out}")
+            else:
+                print(f"[WARN] {script_name} exited with code {code}: {out}", file=sys.stderr)
 
     # 3. Check git status to see if files changed
     code, status_out = run_cmd(["git", "status", "--porcelain", "assets", "README.md"])

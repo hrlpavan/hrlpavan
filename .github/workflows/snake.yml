@@ -25,11 +25,12 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Synchronize Live Daily Contribution Streak
+      - name: Synchronize Live Daily Contribution Streak & Apple Telemetry
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           python3 scripts/update_daily_streak.py
+          python3 scripts/generate_apple_telemetry.py --out-dir assets
 
       - name: Generate GitHub Contribution Grid Snake
         uses: Platane/snk/svg-only@v3
