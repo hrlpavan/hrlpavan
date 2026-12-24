@@ -9,7 +9,7 @@
 </div>
 
 **AI Systems Chief Architect @ [HRL International Pvt. Ltd.](https://hrlpavan.github.io/hrl-international-website-/)** · **GitLab Level 4 Community Contributor (`11,371 pts` · `41 Merged MRs`)**  
-Architecting high-throughput distributed backends, polyglot AI agent runtimes, and GPU-accelerated inference systems.
+Architecting high-throughput distributed backends, polyglot AI agent runtimes, GPU-accelerated inference systems, and zero-fee financial/web3 infrastructure.
 
 [GitLab Profile](https://gitlab.com/hrlpavan) · [Contributor Scorecard](https://contributors.gitlab.com/users/hrlpavan) · [HRL International](https://hrlpavan.github.io/hrl-international-website-/) · [HR Verification](https://github.com/hrlpavan/pavan-kumar-s-identity-verification)
 
@@ -27,9 +27,39 @@ Architecting high-throughput distributed backends, polyglot AI agent runtimes, a
 
 I specialize in bridging large-scale transactional monoliths with low-latency polyglot satellite services and deterministic AI execution pipelines. Within the **GitLab ecosystem**, I operate across the core Ruby on Rails monolith and its core satellite services (`ai-assist` / AI Gateway, `gitlab-lsp`, and `terraform-provider-gitlab`), focusing on cross-service reliability, agent loop safety, and developer tooling.
 
-- **Distributed Backend Architecture:** High-concurrency API design (REST, GraphQL, gRPC), asynchronous background processing (Sidekiq), database query optimization (PostgreSQL), and cross-service contract validation.
-- **AI Agent Infrastructure & Tooling:** Model Context Protocol (MCP) server/client design, Duo Agent Platform guardrails, deterministic tool-call validation, and multi-provider frontier LLM routing.
-- **High-Performance Computing & GPU Runtimes:** Bare-metal C++20 and CUDA 12.6 architectures, custom GPU memory allocators, paged KV-cache management, CUDA graphs, and combinatorial optimization.
+- **Distributed Backend & Payments Architecture:** High-concurrency API design (REST, GraphQL, gRPC), asynchronous processing (Sidekiq), PostgreSQL/ACID SQLite engineering, concurrency-safe UPI settlement flows, and cross-service contract validation.
+- **AI Agent Infrastructure & Voice/Multimodal Systems:** Model Context Protocol (MCP) server/client design, Duo Agent Platform guardrails, deterministic tool-call validation, multi-provider frontier LLM routing, and multilingual speech/voice-clone pipelines.
+- **High-Performance Computing, Geometry & GPU Runtimes:** Bare-metal C++20 and CUDA 12.6 architectures, TensorRT/PyTorch inference optimization, hyperbolic-spectral embedding diagnostics, custom GPU memory allocators, and combinatorial optimization.
+
+---
+
+## Featured Open-Source & Product Projects
+
+### AI Systems, Research & Multilingual Voice
+| Project | Description & Stack |
+| :--- | :--- |
+| **[GharCall](https://github.com/hrlpavan/gharcall)** | Send a warm voice note home in their language. Built on **Sarvam Indus UI** integrating **Saaras**, **Mayura**, **Bulbul**, and **Sarvam 105B**. |
+| **[HyperFractal-Atlas](https://github.com/hrlpavan/hyperfractal-atlas)** | Hyperbolic-spectral multi-scale fractal embeddings, discrete curvature diagnostics, conformal abstention & byte-verified stateful reasoning. Includes an interactive [Poincaré Disk Dashboard](https://hrlpavan.github.io/hyperfractal-atlas/) and mathematical paper. |
+| **[OmniTransform AI](https://github.com/hrlpavan/omnitransform-ai-resources)** | SIH 2026 (PS ID 26154) complete engineering bundle — document ingestion, model setup, architecture, and production RAG/verification pipelines. |
+| **[Nirman-Drishti](https://github.com/hrlpavan/nirman-drishti)** | Autonomous multimodal forensic audit engine for public infrastructure and constituency works. |
+| **[Voice Clone Agent](https://github.com/hrlpavan/voice-clone-agent)** & **[Voicebox](https://github.com/hrlpavan/voicebox)** | Local zero-cost neural voice cloning and AI speech studio (**F5-TTS** Flow Matching, **Kokoro-82M ONNX**, Apple Silicon MLX/Metal). |
+
+### Fintech, Payments & Autonomous Solana Agents
+| Project | Description & Stack |
+| :--- | :--- |
+| **[YouPI-PG](https://github.com/hrlpavan/YouPI-PG)** | Self-hosted **0.0% fee** UPI & COD payment gateway with concurrency-safe unique paise locking, scannable dynamic QR + `upi://pay` deep links, WhatsApp OTP auth, and webhook/UTR reconciliation. |
+| **[OOBE-Guard (`oobe-capital-agent`)](https://github.com/hrlpavan/oobe-capital-agent)** | Policy-gated autonomous Solana capital agent & MCP server enforcing per-trade USD caps, daily budgets, protocol whitelists, liquidity floors, and anti-wash routing checks. |
+| **[GeckoGuard](https://github.com/hrlpavan/geckoguard-solana-agent)** | Autonomous Solana long-tail token due-diligence and pre-trade price-protection agent powered by CoinGecko API & Solana RPC. |
+| **[SolPulse](https://github.com/hrlpavan/solpulse-lp-planner)** · **[SolPayBlink](https://github.com/hrlpavan/solpay-blink-consumer)** · **[SolanaPulse](https://github.com/hrlpavan/solanapulse-analytics)** | CoinGecko *Long Tail* suite: LP impermanent-loss & CLMM risk terminal, instant Solana Pay QR/Blink checkout, and launchpad survival & narrative rotation research terminal. |
+
+### Developer Tooling, Hardware EDA & Automation
+| Project | Description & Stack |
+| :--- | :--- |
+| **[Cadence Remote MCP](https://github.com/hrlpavan/cadence-remote-mcp)** & **[KiCad Antigravity](https://github.com/hrlpavan/kicad-antigravity-project)** | Distributed remote MCP infrastructure bridging macOS and Windows for **Cadence Allegro X** and **KiCad** autonomous PCB design workflows. |
+| **[Valrend Growth Engine](https://github.com/hrlpavan/valrend-growth-engine)** | Growth, content, social publishing, local dashboard, and SEO/GEO/AXO architecture + reusable agent skill. |
+| **[Antigravity Skills](https://github.com/hrlpavan/antigravity-skills)** & **[UiPath Windows Kit](https://github.com/hrlpavan/antigravity-uipath-windows)** | Reusable autonomous agent skills collection and live MCP setup/verifier toolkit for connecting Google Antigravity to UiPath on Windows. |
+| **[Flow Edit Resolve](https://github.com/hrlpavan/flow-edit-resolve)** & **[Viral Velocity Editor](https://github.com/hrlpavan/viral-velocity-editor)** | Automated DaVinci Resolve FCP7 XML timeline generators with beat markers, speed ramps, transitions, and 60fps velocity edit workflows. |
+| **[Vyoma](https://github.com/hrlpavan/vyoma)** · **[AarogyaSetu](https://github.com/hrlpavan/aarogyasetu)** · **[Sliding Window Suite](https://github.com/hrlpavan/sliding-window-protocol-suite)** | Urban air quality assistant (PromptWars), lightweight rural telemedicine platform, and 7-metric One-Bit / Go-Back-N / Selective Repeat protocol simulator. |
 
 ---
 
@@ -52,17 +82,17 @@ My upstream engineering work focuses on resolving structural bottlenecks across 
 
 | Layer | Technologies & Tooling |
 | :--- | :--- |
-| **Core Languages** | Ruby · Python · Go · TypeScript · C++20 · CUDA 12.6 · SQL · Zsh |
-| **Backend & Services** | Ruby on Rails · FastAPI · AsyncIO · Node.js · gRPC · GraphQL · Sidekiq · GitLab Development Kit (GDK) |
-| **AI & GPU Systems** | Model Context Protocol (MCP) · Duo Agent Platform · Paged KV-Cache · CUDA Graphs · vLLM |
-| **Data & Infrastructure** | PostgreSQL · Redis · Terraform · Docker · Google Cloud Platform (GCP) · Linux / macOS |
+| **Core Languages** | Python · Go · TypeScript · Ruby · C++20 · CUDA 12.6 · SQL · Zsh |
+| **Backend & Services** | FastAPI · AsyncIO · Node.js · Ruby on Rails · Next.js · gRPC · GraphQL · Sidekiq · GitLab Development Kit (GDK) |
+| **AI, Voice & GPU Systems** | PyTorch · TensorRT · LoRA/QLoRA · Model Context Protocol (MCP) · Duo Agent Platform · Sarvam AI (Saaras/Mayura/Bulbul/105B) · F5-TTS · Kokoro-82M |
+| **Web3, Data & Infrastructure** | Solana RPC · CoinGecko API · PostgreSQL · SQLite (ACID) · Redis · Vector DBs (FAISS/Qdrant/ChromaDB) · Kubernetes · Docker · Terraform · AWS · GCP |
 
 ---
 
 ## Systems Leadership & R&D Initiatives
 
 ### **[HRL International Pvt. Ltd.](https://hrlpavan.github.io/hrl-international-website-/)** — *Founder, Managing Director & AI Systems Chief Architect*
-- Directing core systems architecture for high-efficiency GPU inference runtimes, combinatorial optimization solvers, and enterprise media technology under **HRL Crimson Red Media**.
+- Directing core systems architecture for high-efficiency GPU inference runtimes, combinatorial optimization solvers, zero-fee payment infrastructure, and enterprise media technology.
 - Designing low-overhead C++20/CUDA execution graphs and custom memory management primitives to maximize hardware utilization on modern accelerator architectures.
 
 ### **Project MATSYA** — *Autonomous Marine Telemetry & AI Assistance System*
@@ -99,10 +129,11 @@ I operate on an **async-first, handbook-driven** workflow aligned with GitLab's 
 | Engineering Domain | Core Technical Deliverable & Architecture | Measurable Impact & Verification |
 | :--- | :--- | :--- |
 | **Upstream AI Platform Safety** | **GitLab AI Gateway (`ai-assist`):** Authored MR [`!7641`](https://gitlab.com/gitlab-org/modelops/applied-ml/code-suggestions/ai-assist/-/merge_requests/7641) (Runaway Agent Loop Prevention) and [Architecture Design Document (ADD)](ADD_DETERMINISTIC_TOOL_CALL_GUARDRAILS.md). | **Level 4 GitLab Community Contributor (`11,371 pts`, `41` merged MRs)** · Featured in **GitLab Community Highlights (Oct 2026)**. |
-| **High-Performance Computing** | **Bare-Metal C++20 / CUDA 12.6 Runtimes:** Custom GPU memory allocators, execution graphs, and DaVinci Resolve OpenFX GPU plugin (`ai-cinematic-haze-ofx`). | Preserved **12-bit ACEScc sensor dynamic range** with zero color clipping; native macOS Apple Silicon Metal & NVIDIA CUDA compute kernels. |
-| **Production Hardware & ASIC** | **TinyFC20 Rev C1 & CMOS 130nm ASIC:** Authored production KiCad/Allegro hardware package for STM32F405 quadcopter flight controller and 8-bit ALU layout. | **0 DRC errors**, complete manufacturing BOM, Betaflight target definition, and verified ASIC cell layout in KLayout. |
-| **Algorithmic & Systems Optimization** | **`InvigiMatrix` Combinatorial Solver:** Built NP-hard Constraint Satisfaction Problem (CSP) backtracking solver and $k$-means clustering ($k=3$). | **Zero third-party framework overhead:** Pure `node:http` & `better-sqlite3` ACID transactions; zero-collision room/faculty scheduling under strict constraints. |
-| **Continuous Velocity & Reliability** | **Autonomous CI/CD & Telemetry:** 4,302 contributions in 12M, **132-day uninterrupted daily streak**, automated via GitHub Actions. | **100% On-Time Execution** across dual GitHub & GitLab git infrastructures with zero credentials leakage. |
+| **High-Performance Computing** | **Bare-Metal C++20 / CUDA 12.6 Runtimes & Hyperbolic Geometry:** Custom GPU allocators, `ai-cinematic-haze-ofx` OpenFX plugin, and [`hyperfractal-atlas`](https://github.com/hrlpavan/hyperfractal-atlas). | Preserved **12-bit ACEScc dynamic range** with zero clipping; interactive Poincaré disk diagnostics on Apple Silicon Metal & NVIDIA CUDA. |
+| **Payments & Autonomous Agents** | **Self-Hosted Zero-Fee UPI (`YouPI-PG`) & Solana Policy Suite:** Concurrency-safe unique paise locking plus policy-gated MCP agents (`oobe-capital-agent`, `geckoguard-solana-agent`). | **0.0% gateway fees** with deterministic spend caps, liquidity floors, and anti-wash routing guards. |
+| **Production Hardware & ASIC** | **TinyFC20 Rev C1 & CMOS 130nm ASIC:** KiCad/Allegro hardware package for STM32F405 flight controller, 8-bit ALU layout, and remote EDA MCP bridges (`cadence-remote-mcp`). | **0 DRC errors**, complete manufacturing BOM, Betaflight target definition, and verified ASIC cell layout in KLayout. |
+| **Algorithmic & Systems Optimization** | **`InvigiMatrix` Combinatorial Solver:** NP-hard Constraint Satisfaction Problem (CSP) backtracking solver and $k$-means clustering ($k=3$). | **Zero third-party framework overhead:** Pure `node:http` & `better-sqlite3` ACID transactions; zero-collision scheduling under strict constraints. |
+| **Continuous Velocity & Reliability** | **Autonomous CI/CD & Telemetry:** 7,886+ contributions in 2026, **141-day uninterrupted daily streak**, automated via GitHub Actions. | **100% On-Time Execution** across dual GitHub & GitLab git infrastructures with zero credentials leakage. |
 
 ---
 
