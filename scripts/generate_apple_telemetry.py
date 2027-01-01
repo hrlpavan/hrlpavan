@@ -329,25 +329,27 @@ def render_header_svg(stats, dark=False):
     active_streak, _, _ = compute_streaks(cal["weeks"])
 
     if dark:
-        bg_base = "#090C12"
-        mesh_a, mesh_b = "#0F294A", "#0A3A70"
-        card_fill = "rgba(26, 31, 42, 0.72)"
+        bg_base = "#0D080A"
+        mesh_a, mesh_b = "#4A0F1C", "#7A0B24"
+        card_fill = "rgba(38, 22, 26, 0.72)"
         card_stroke = "rgba(255, 255, 255, 0.14)"
         pill_fill = "rgba(255, 255, 255, 0.08)"
         pill_stroke = "rgba(255, 255, 255, 0.18)"
         ink_primary = "#F5F5F7"
-        ink_secondary = "#A1A6B3"
-        accent = "#389CFF"
+        ink_secondary = "#B3A1A6"
+        accent = "#FF4D6A"
+        hero_stops = ("#FF3B30", "#D7002D", "#8F001E")
     else:
-        bg_base = "#F5F7FB"
-        mesh_a, mesh_b = "#D6EAFF", "#B8DCFF"
+        bg_base = "#FBF5F6"
+        mesh_a, mesh_b = "#FFD6DE", "#FFB3C2"
         card_fill = "rgba(255, 255, 255, 0.80)"
         card_stroke = "rgba(255, 255, 255, 0.94)"
         pill_fill = "rgba(255, 255, 255, 0.86)"
-        pill_stroke = "rgba(0, 32, 80, 0.08)"
-        ink_primary = "#16181D"
-        ink_secondary = "#5E636E"
-        accent = "#0066D6"
+        pill_stroke = "rgba(80, 0, 18, 0.08)"
+        ink_primary = "#1D1618"
+        ink_secondary = "#6E5E62"
+        accent = "#C40028"
+        hero_stops = ("#FF453A", "#D7002D", "#9E0022")
 
     W, H = 980, 196
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" fill="none">
@@ -363,10 +365,10 @@ def render_header_svg(stats, dark=False):
       <stop offset="0%" stop-color="{mesh_a}" stop-opacity="0.70"/>
       <stop offset="100%" stop-color="{bg_base}" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="hBlue" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0A84FF"/>
-      <stop offset="55%" stop-color="#0071E3"/>
-      <stop offset="100%" stop-color="#004AA8"/>
+    <linearGradient id="hRed" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="{hero_stops[0]}"/>
+      <stop offset="55%" stop-color="{hero_stops[1]}"/>
+      <stop offset="100%" stop-color="{hero_stops[2]}"/>
     </linearGradient>
     <clipPath id="hClip"><rect width="{W}" height="{H}" rx="26"/></clipPath>
   </defs>
@@ -388,7 +390,7 @@ def render_header_svg(stats, dark=False):
     <text x="772" y="62.5" font-size="12" font-weight="600" fill="{ink_primary}">Verified: Pavan Kumar S</text>
 
     <!-- Bottom Apple Liquid Glass Capsule Pills -->
-    <rect x="42" y="122" width="192" height="34" rx="17" fill="url(#hBlue)"/>
+    <rect x="42" y="122" width="192" height="34" rx="17" fill="url(#hRed)"/>
     <text x="138" y="143.5" font-size="12.5" font-weight="600" text-anchor="middle" fill="#FFFFFF">GitLab Level 4 · 11,371 pts</text>
 
     <rect x="246" y="122" width="166" height="34" rx="17" fill="{pill_fill}" stroke="{pill_stroke}" stroke-width="1"/>
