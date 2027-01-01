@@ -112,17 +112,37 @@ I operate on an **async-first, handbook-driven** workflow aligned with GitLab's 
 
 ## Contribution Telemetry & Continuous Delivery
 
-<div align="center">
-  <p align="center">
-    <a href="https://github.com/hrlpavan">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/hrlpavan/hrlpavan/main/assets/apple-telemetry-dark.svg" />
-        <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/hrlpavan/hrlpavan/main/assets/apple-telemetry-light.svg" />
-        <img src="https://raw.githubusercontent.com/hrlpavan/hrlpavan/main/assets/apple-telemetry-light.svg" alt="Pavan Kumar S — Apple Liquid Glass GitHub Telemetry" width="980" />
-      </picture>
-    </a>
-  </p>
-</div>
+<details open>
+  <summary><strong>2027</strong> · Red Theme (Live)</summary>
+  <br />
+  <div align="center">
+    <p align="center">
+      <a href="https://github.com/hrlpavan">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/hrlpavan/hrlpavan/main/assets/apple-telemetry-2027-dark.svg" />
+          <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/hrlpavan/hrlpavan/main/assets/apple-telemetry-2027-light.svg" />
+          <img src="https://raw.githubusercontent.com/hrlpavan/hrlpavan/main/assets/apple-telemetry-2027-light.svg" alt="Pavan Kumar S — 2027 Red Liquid Glass GitHub Telemetry" width="980" />
+        </picture>
+      </a>
+    </p>
+  </div>
+</details>
+
+<details>
+  <summary><strong>2026</strong> · Blue Theme (Archive)</summary>
+  <br />
+  <div align="center">
+    <p align="center">
+      <a href="https://github.com/hrlpavan">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/hrlpavan/hrlpavan/main/assets/apple-telemetry-dark.svg" />
+          <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/hrlpavan/hrlpavan/main/assets/apple-telemetry-light.svg" />
+          <img src="https://raw.githubusercontent.com/hrlpavan/hrlpavan/main/assets/apple-telemetry-light.svg" alt="Pavan Kumar S — Apple Liquid Glass GitHub Telemetry (2026)" width="980" />
+        </picture>
+      </a>
+    </p>
+  </div>
+</details>
 
 ### Production Systems Engineering & Verified Deliverables Matrix
 
@@ -134,22 +154,6 @@ I operate on an **async-first, handbook-driven** workflow aligned with GitLab's 
 | **Production Hardware & ASIC** | **TinyFC20 Rev C1 & CMOS 130nm ASIC:** KiCad/Allegro hardware package for STM32F405 flight controller, 8-bit ALU layout, and remote EDA MCP bridges (`cadence-remote-mcp`). | **0 DRC errors**, complete manufacturing BOM, Betaflight target definition, and verified ASIC cell layout in KLayout. |
 | **Algorithmic & Systems Optimization** | **`InvigiMatrix` Combinatorial Solver:** NP-hard Constraint Satisfaction Problem (CSP) backtracking solver and $k$-means clustering ($k=3$). | **Zero third-party framework overhead:** Pure `node:http` & `better-sqlite3` ACID transactions; zero-collision scheduling under strict constraints. |
 | **Continuous Velocity & Reliability** | **Autonomous CI/CD & Telemetry:** 12,378+ contributions in 2026, **150-day uninterrupted daily streak**, automated via GitHub Actions. | **100% On-Time Execution** across dual GitHub & GitLab git infrastructures with zero credentials leakage. |
-
----
-
-## Contribution Telemetry & Continuous Delivery 2027
-
-<div align="center">
-  <p align="center">
-    <a href="https://github.com/hrlpavan">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/hrlpavan/hrlpavan/main/assets/apple-telemetry-2027-dark.svg" />
-        <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/hrlpavan/hrlpavan/main/assets/apple-telemetry-2027-light.svg" />
-        <img src="https://raw.githubusercontent.com/hrlpavan/hrlpavan/main/assets/apple-telemetry-2027-light.svg" alt="Pavan Kumar S — 2027 Red Liquid Glass GitHub Telemetry" width="980" />
-      </picture>
-    </a>
-  </p>
-</div>
 
 ---
 
