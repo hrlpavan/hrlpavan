@@ -137,6 +137,22 @@ I operate on an **async-first, handbook-driven** workflow aligned with GitLab's 
 
 ---
 
+## Contribution Telemetry & Continuous Delivery 2027
+
+<div align="center">
+  <p align="center">
+    <a href="https://github.com/hrlpavan">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/hrlpavan/hrlpavan/main/assets/apple-telemetry-2027-dark.svg" />
+        <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/hrlpavan/hrlpavan/main/assets/apple-telemetry-2027-light.svg" />
+        <img src="https://raw.githubusercontent.com/hrlpavan/hrlpavan/main/assets/apple-telemetry-2027-light.svg" alt="Pavan Kumar S — 2027 Red Liquid Glass GitHub Telemetry" width="980" />
+      </picture>
+    </a>
+  </p>
+</div>
+
+---
+
 ## Connect & Verify
 
 - **Official Candidate Verification (HR & Hiring Teams):** [github.com/hrlpavan/pavan-kumar-s-identity-verification](https://github.com/hrlpavan/pavan-kumar-s-identity-verification) · [gitlab.com/hrlpavan/pavan-kumar-s-identity-verification](https://gitlab.com/hrlpavan/pavan-kumar-s-identity-verification)

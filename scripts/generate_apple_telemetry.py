@@ -26,6 +26,21 @@ QUERY = """
         }
       }
     }
+    cc2027: contributionsCollection(from: "2027-01-01T00:00:00Z", to: "2027-12-31T23:59:59Z") {
+      totalCommitContributions
+      totalPullRequestContributions
+      totalIssueContributions
+      totalRepositoriesWithContributedCommits
+      contributionCalendar {
+        totalContributions
+        weeks {
+          contributionDays {
+            contributionCount
+            date
+          }
+        }
+      }
+    }
     repositories(first: 100, ownerAffiliations: OWNER, isFork: false) {
       nodes {
         stargazerCount
@@ -75,12 +90,15 @@ def compute_streaks(weeks):
         else:
             cur = 0
 
-    # Active streak (allow today to be 0 if day hasn't ended yet, count backwards from latest non-zero if today is 0)
+    # Active streak: only consider dates up through today (UTC) so full-year
+    # calendars with future zero-count days (e.g. 2027) still report accurately.
+    today_str = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d")
+    past_days = [d for d in days if d[0] <= today_str]
     active = 0
-    idx = len(days) - 1
-    if idx >= 0 and days[idx][1] == 0:
+    idx = len(past_days) - 1
+    if idx >= 0 and past_days[idx][1] == 0:
         idx -= 1
-    while idx >= 0 and days[idx][1] > 0:
+    while idx >= 0 and past_days[idx][1] > 0:
         active += 1
         idx -= 1
     return active, longest, days
@@ -101,9 +119,9 @@ def aggregate_languages(repos):
     return [(name, (sz / grand) * 100.0, colors[name]) for name, sz in items]
 
 
-def render_svg(stats, dark=False):
+def render_svg(stats, dark=False, theme="blue", cc_key="contributionsCollection", year_label=None):
     user = stats["data"]["user"]
-    cc = user["contributionsCollection"]
+    cc = user[cc_key]
     cal = cc["contributionCalendar"]
     total_contrib = cal["totalContributions"]
     commits = cc["totalCommitContributions"]
@@ -116,32 +134,73 @@ def render_svg(stats, dark=False):
     langs = aggregate_languages(user["repositories"]["nodes"])
 
     # Theme tokens
-    if dark:
+    if theme == "red":
+        if dark:
+            bg_base = "#0D080A"
+            mesh_a, mesh_b = "#4A0F1C", "#7A0B24"
+            card_fill = "rgba(38, 22, 26, 0.72)"
+            card_stroke = "rgba(255, 255, 255, 0.14)"
+            ink_primary = "#F5F5F7"
+            ink_secondary = "#B3A1A6"
+            divider = "rgba(255, 255, 255, 0.08)"
+            accent = "#FF4D6A"
+            hero_stops = ("#FF3B30", "#D7002D", "#8F001E")
+            cell_colors = ["rgba(255,255,255,0.06)", "#5C1222", "#9E0B28", "#E6193C", "#FF6B81"]
+        else:
+            bg_base = "#FBF5F6"
+            mesh_a, mesh_b = "#FFD6DE", "#FFB3C2"
+            card_fill = "rgba(255, 255, 255, 0.80)"
+            card_stroke = "rgba(255, 255, 255, 0.94)"
+            ink_primary = "#1D1618"
+            ink_secondary = "#6E5E62"
+            divider = "rgba(80, 0, 18, 0.08)"
+            accent = "#C40028"
+            hero_stops = ("#FF453A", "#D7002D", "#9E0022")
+            cell_colors = ["rgba(80,0,18,0.06)", "#FFC2CF", "#FF6E8A", "#E6193C", "#A30022"]
+    elif dark:
         bg_base = "#090C12"
-        mesh_a, mesh_b, mesh_c = "#0F294A", "#0A3A70", "#131C2E"
+        mesh_a, mesh_b = "#0F294A", "#0A3A70"
         card_fill = "rgba(26, 31, 42, 0.72)"
         card_stroke = "rgba(255, 255, 255, 0.14)"
         ink_primary = "#F5F5F7"
         ink_secondary = "#A1A6B3"
-        ink_tertiary = "#737987"
         divider = "rgba(255, 255, 255, 0.08)"
         accent = "#389CFF"
+        hero_stops = ("#0A84FF", "#0071E3", "#004AA8")
         cell_colors = ["rgba(255,255,255,0.06)", "#0E3A6E", "#005EC4", "#0A84FF", "#64B5FF"]
     else:
         bg_base = "#F5F7FB"
-        mesh_a, mesh_b, mesh_c = "#D6EAFF", "#B8DCFF", "#EBF3FF"
+        mesh_a, mesh_b = "#D6EAFF", "#B8DCFF"
         card_fill = "rgba(255, 255, 255, 0.78)"
         card_stroke = "rgba(255, 255, 255, 0.92)"
         ink_primary = "#16181D"
         ink_secondary = "#5E636E"
-        ink_tertiary = "#808691"
         divider = "rgba(0, 32, 80, 0.08)"
         accent = "#0066D6"
+        hero_stops = ("#0A84FF", "#0071E3", "#004AA8")
         cell_colors = ["rgba(0, 32, 80, 0.06)", "#B6DBFF", "#5CADFF", "#0A84FF", "#0051B3"]
 
     W, H = 980, 446
-    # Heatmap grid (last 52 weeks x 7 days)
-    weeks = cal["weeks"][-52:]
+    # Heatmap grid: full calendar year (up to 53 cols) or rolling last 52 weeks
+    if year_label:
+        weeks = cal["weeks"][:53]
+        gx0, gy0 = 42, 74
+        cell_s, cell_gap = 13.4, 3.5
+        title_text = f"CONTRIBUTION TELEMETRY · {year_label}"
+        period_tag = year_label
+        streak_label = f"{year_label} STREAK"
+        unit_label = "day" if active_streak == 1 else "days"
+        longest_unit = "day" if longest_streak == 1 else "days"
+    else:
+        weeks = cal["weeks"][-52:]
+        gx0, gy0 = 42, 74
+        cell_s, cell_gap = 13.5, 3.7
+        title_text = "CONTRIBUTION TELEMETRY"
+        period_tag = "12M"
+        streak_label = "ACTIVE STREAK"
+        unit_label = "day" if active_streak == 1 else "days"
+        longest_unit = "day" if longest_streak == 1 else "days"
+
     max_c = max(1, max(d["contributionCount"] for w in weeks for d in w["contributionDays"]))
 
     def cell_color(c):
@@ -157,12 +216,11 @@ def render_svg(stats, dark=False):
         return cell_colors[4]
 
     cells_svg = []
-    gx0, gy0 = 42, 74
-    cell_s, cell_gap = 13.5, 3.7
     for wi, w in enumerate(weeks):
         for di, d in enumerate(w["contributionDays"]):
+            row = (datetime.date.fromisoformat(d["date"]).weekday() + 1) % 7
             cx = gx0 + wi * (cell_s + cell_gap)
-            cy = gy0 + di * (cell_s + cell_gap)
+            cy = gy0 + row * (cell_s + cell_gap)
             col = cell_color(d["contributionCount"])
             cells_svg.append(f'<rect x="{cx:.1f}" y="{cy:.1f}" width="{cell_s}" height="{cell_s}" rx="3.5" fill="{col}"/>')
 
@@ -202,10 +260,10 @@ def render_svg(stats, dark=False):
       <stop offset="0%" stop-color="{mesh_a}" stop-opacity="0.75"/>
       <stop offset="100%" stop-color="{bg_base}" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="appleBlue" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0A84FF"/>
-      <stop offset="52%" stop-color="#0071E3"/>
-      <stop offset="100%" stop-color="#004AA8"/>
+    <linearGradient id="heroGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="{hero_stops[0]}"/>
+      <stop offset="52%" stop-color="{hero_stops[1]}"/>
+      <stop offset="100%" stop-color="{hero_stops[2]}"/>
     </linearGradient>
     <linearGradient id="glassSheen" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22"/>
@@ -222,26 +280,26 @@ def render_svg(stats, dark=False):
 
     <!-- Top Heatmap Bento Card -->
     <rect x="20" y="20" width="940" height="190" rx="22" fill="{card_fill}" stroke="{card_stroke}" stroke-width="1.2"/>
-    <text x="42" y="52" font-size="11.5" font-weight="700" letter-spacing="1.1" fill="{accent}">CONTRIBUTION TELEMETRY</text>
+    <text x="42" y="52" font-size="11.5" font-weight="700" letter-spacing="1.1" fill="{accent}">{title_text}</text>
     <text x="938" y="52" font-size="12" font-weight="600" text-anchor="end" fill="{ink_secondary}">{total_contrib:,} contributions · Updated {now_str}</text>
     {''.join(cells_svg)}
 
-    <!-- Bottom Left: Apple System Blue Hero Streak Card -->
-    <rect x="20" y="226" width="300" height="200" rx="22" fill="url(#appleBlue)"/>
+    <!-- Bottom Left: Hero Streak Card -->
+    <rect x="20" y="226" width="300" height="200" rx="22" fill="url(#heroGrad)"/>
     <rect x="20" y="226" width="300" height="100" rx="22" fill="url(#glassSheen)"/>
     <rect x="20.6" y="226.6" width="298.8" height="198.8" rx="21.4" stroke="rgba(255,255,255,0.34)" stroke-width="1.2"/>
-    <text x="44" y="258" font-size="11" font-weight="700" letter-spacing="1.1" fill="rgba(255,255,255,0.86)">ACTIVE STREAK</text>
-    <text x="44" y="324" font-size="52" font-weight="700" letter-spacing="-1.5" fill="#FFFFFF">{active_streak} <tspan font-size="22" font-weight="600" fill="rgba(255,255,255,0.88)">days</tspan></text>
+    <text x="44" y="258" font-size="11" font-weight="700" letter-spacing="1.1" fill="rgba(255,255,255,0.86)">{streak_label}</text>
+    <text x="44" y="324" font-size="52" font-weight="700" letter-spacing="-1.5" fill="#FFFFFF">{active_streak} <tspan font-size="22" font-weight="600" fill="rgba(255,255,255,0.88)">{unit_label}</tspan></text>
     <line x1="44" y1="354" x2="296" y2="354" stroke="rgba(255,255,255,0.20)" stroke-width="1"/>
     <text x="44" y="382" font-size="12.5" font-weight="500" fill="rgba(255,255,255,0.86)">Longest Streak</text>
-    <text x="296" y="382" font-size="12.5" font-weight="700" text-anchor="end" fill="#FFFFFF">{longest_streak} days</text>
-    <text x="44" y="405" font-size="12.5" font-weight="500" fill="rgba(255,255,255,0.86)">Total (12M)</text>
+    <text x="296" y="382" font-size="12.5" font-weight="700" text-anchor="end" fill="#FFFFFF">{longest_streak} {longest_unit}</text>
+    <text x="44" y="405" font-size="12.5" font-weight="500" fill="rgba(255,255,255,0.86)">Total ({period_tag})</text>
     <text x="296" y="405" font-size="12.5" font-weight="700" text-anchor="end" fill="#FFFFFF">{total_contrib:,}</text>
 
     <!-- Bottom Middle: Engineering Activity -->
     <rect x="338" y="226" width="302" height="200" rx="22" fill="{card_fill}" stroke="{card_stroke}" stroke-width="1.2"/>
     <text x="362" y="258" font-size="11" font-weight="700" letter-spacing="1.1" fill="{accent}">GITHUB ACTIVITY</text>
-    <text x="362" y="294" font-size="13.5" font-weight="500" fill="{ink_secondary}">Commits (12M)</text>
+    <text x="362" y="294" font-size="13.5" font-weight="500" fill="{ink_secondary}">Commits ({period_tag})</text>
     <text x="616" y="294" font-size="14" font-weight="700" text-anchor="end" fill="{ink_primary}">{commits:,}</text>
     <line x1="362" y1="306" x2="616" y2="306" stroke="{divider}" stroke-width="1"/>
     <text x="362" y="328" font-size="13.5" font-weight="500" fill="{ink_secondary}">Contributed Repos</text>
@@ -349,15 +407,27 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--json", help="Optional cached GraphQL JSON")
     ap.add_argument("--out-dir", default="assets")
+    ap.add_argument("--include-2026", action="store_true", help="Also regenerate the frozen 2026 blue telemetry SVGs")
     args = ap.parse_args()
 
     stats = fetch_stats(args.json)
     os.makedirs(args.out_dir, exist_ok=True)
-    for dark, name in [(False, "apple-telemetry-light.svg"), (True, "apple-telemetry-dark.svg")]:
+
+    # Keep the 2026 blue cards frozen unless explicitly requested.
+    if args.include_2026:
+        for dark, name in [(False, "apple-telemetry-light.svg"), (True, "apple-telemetry-dark.svg")]:
+            p = os.path.join(args.out_dir, name)
+            with open(p, "w", encoding="utf-8") as f:
+                f.write(render_svg(stats, dark=dark, theme="blue", cc_key="contributionsCollection"))
+            print("Wrote", p)
+
+    # 2027 red-themed telemetry cards (auto-updated daily by GitHub Actions).
+    for dark, name in [(False, "apple-telemetry-2027-light.svg"), (True, "apple-telemetry-2027-dark.svg")]:
         p = os.path.join(args.out_dir, name)
         with open(p, "w", encoding="utf-8") as f:
-            f.write(render_svg(stats, dark=dark))
+            f.write(render_svg(stats, dark=dark, theme="red", cc_key="cc2027", year_label="2027"))
         print("Wrote", p)
+
     for dark, name in [(False, "apple-profile-header-light.svg"), (True, "apple-profile-header-dark.svg")]:
         p = os.path.join(args.out_dir, name)
         with open(p, "w", encoding="utf-8") as f:
