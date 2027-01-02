@@ -15,14 +15,6 @@ Architecting high-throughput distributed backends, polyglot AI agent runtimes, G
 
 ---
 
-> [!IMPORTANT]
-> ### Official Candidate Identity & HR Verification Notice
-> * **Candidate Legal & Employment Name:** **Pavan Kumar S**  
-> * **Brand Identity Clarification:** The name **"Sadashiv"** is utilized as a brand moniker across personal research architectures, the **HRL International** ecosystem, and creative engineering releases. For all company job applications, employment contracts, offer letters, payroll, and background screening checks, the official legal name is **Pavan Kumar S**.  
-> * **HR Verification Records:** [GitHub Verification Record](https://github.com/hrlpavan/pavan-kumar-s-identity-verification) · [GitLab Verification Record](https://gitlab.com/hrlpavan/pavan-kumar-s-identity-verification)
-
----
-
 ## Executive Summary & Architectural Focus
 
 I specialize in bridging large-scale transactional monoliths with low-latency polyglot satellite services and deterministic AI execution pipelines. Within the **GitLab ecosystem**, I operate across the core Ruby on Rails monolith and its core satellite services (`ai-assist` / AI Gateway, `gitlab-lsp`, and `terraform-provider-gitlab`), focusing on cross-service reliability, agent loop safety, and developer tooling.
@@ -158,6 +150,14 @@ I operate on an **async-first, handbook-driven** workflow aligned with GitLab's 
 | **Production Hardware & ASIC** | **TinyFC20 Rev C1 & CMOS 130nm ASIC:** KiCad/Allegro hardware package for STM32F405 flight controller, 8-bit ALU layout, and remote EDA MCP bridges (`cadence-remote-mcp`). | **0 DRC errors**, complete manufacturing BOM, Betaflight target definition, and verified ASIC cell layout in KLayout. |
 | **Algorithmic & Systems Optimization** | **`InvigiMatrix` Combinatorial Solver:** NP-hard Constraint Satisfaction Problem (CSP) backtracking solver and $k$-means clustering ($k=3$). | **Zero third-party framework overhead:** Pure `node:http` & `better-sqlite3` ACID transactions; zero-collision scheduling under strict constraints. |
 | **Continuous Velocity & Reliability** | **Autonomous CI/CD & Telemetry:** 12,106+ contributions in 2026, **132-day uninterrupted daily streak**, automated via GitHub Actions. | **100% On-Time Execution** across dual GitHub & GitLab git infrastructures with zero credentials leakage. |
+
+---
+
+> [!IMPORTANT]
+> ### Official Candidate Identity & HR Verification Notice
+> * **Candidate Legal & Employment Name:** **Pavan Kumar S**  
+> * **Brand Identity Clarification:** The name **"Sadashiv"** is utilized as a brand moniker across personal research architectures, the **HRL International** ecosystem, and creative engineering releases. For all company job applications, employment contracts, offer letters, payroll, and background screening checks, the official legal name is **Pavan Kumar S**.  
+> * **HR Verification Records:** [GitHub Verification Record](https://github.com/hrlpavan/pavan-kumar-s-identity-verification) · [GitLab Verification Record](https://gitlab.com/hrlpavan/pavan-kumar-s-identity-verification)
 
 ---
 
