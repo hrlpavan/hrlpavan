@@ -392,8 +392,8 @@ def render_header_svg(stats, dark=False):
     <!-- Top Right Verified Capsule -->
     <rect x="738" y="42" width="200" height="32" rx="16" fill="{pill_fill}" stroke="{pill_stroke}" stroke-width="1"/>
     <g transform="translate(750, 50) scale(0.667)">
-      <path d="M12 1.5l2.56 1.85 3.16-.03 1.01 3 2.54 1.89-.94 3.02.94 3.02-2.54 1.89-1.01 3-3.16-.03L12 22.5l-2.56-1.85-3.16.03-1.01-3-2.54-1.89.94-3.02-.94-3.02 2.54-1.89 1.01-3 3.16.03L12 1.5z" fill="url(#goldVerified)"/>
-      <path d="M8.4 12.4l2.4 2.4 5-5.2" fill="none" stroke="#1D1618" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M 8.594 3.777 Q 12.000 0.300 15.406 3.777 Q 20.273 3.727 20.223 8.594 Q 23.700 12.000 20.223 15.406 Q 20.273 20.273 15.406 20.223 Q 12.000 23.700 8.594 20.223 Q 3.727 20.273 3.777 15.406 Q 0.300 12.000 3.777 8.594 Q 3.727 3.727 8.594 3.777 Z" fill="url(#goldVerified)"/>
+      <path d="M 8.2 12.2 L 10.8 14.8 L 15.9 9.4" fill="none" stroke="#1D1618" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
     </g>
     <text x="772" y="62.5" font-size="12" font-weight="600" fill="{ink_primary}">Verified: Pavan Kumar S</text>
 
