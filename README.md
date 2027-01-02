@@ -8,10 +8,10 @@
   </a>
 </div>
 
-**AI Systems Chief Architect @ [HRL International Pvt. Ltd.](https://hrlpavan.github.io/hrl-international-website-/)** · **GitLab Level 4 Community Contributor (`11,371 pts` · `41 Merged MRs`)**  
+**Founder & AI Systems Chief Architect @ [Valrend Global](https://valrend.com) & [HRL International Pvt. Ltd.](https://hrlpavan.github.io/hrl-international-website-/)** · **GitLab Level 4 Community Contributor (`11,371 pts` · `41 Merged MRs`)**  
 Architecting high-throughput distributed backends, polyglot AI agent runtimes, GPU-accelerated inference systems, and zero-fee financial/web3 infrastructure.
 
-[GitLab Profile](https://gitlab.com/hrlpavan) · [Contributor Scorecard](https://contributors.gitlab.com/users/hrlpavan) · [HRL International](https://hrlpavan.github.io/hrl-international-website-/) · [HR Verification](https://github.com/hrlpavan/pavan-kumar-s-identity-verification)
+[Valrend](https://valrend.com) · [ArchiveHub](https://archive.valrend.com) · [GitLab Profile](https://gitlab.com/hrlpavan) · [Contributor Scorecard](https://contributors.gitlab.com/users/hrlpavan) · [HRL International](https://hrlpavan.github.io/hrl-international-website-/) · [HR Verification](https://github.com/hrlpavan/pavan-kumar-s-identity-verification)
 
 ---
 
@@ -91,6 +91,10 @@ My upstream engineering work focuses on resolving structural bottlenecks across 
 
 ## Systems Leadership & R&D Initiatives
 
+### **[Valrend Global](https://valrend.com)** — *Founder & Chief Systems Architect*
+- Building the **Valrend** engineering & product ecosystem — led by **[valrend.com](https://valrend.com)** (Swift Static SSG on Cloudflare Pages) and **[ArchiveHub](https://archive.valrend.com)** (Next.js production platform on Vercel).
+- Operating the automated **[Valrend Growth Engine](https://github.com/hrlpavan/valrend-growth-engine)**: native SwiftUI 4K Liquid Glass creative pipelines, multi-platform distribution (`@valrendglobal` across Instagram, X, Bluesky, Threads, and LinkedIn), and live SEO/GEO/AXO discovery (`geo-seo-feed.json`, `sitemap.xml`, `llms.txt`).
+
 ### **[HRL International Pvt. Ltd.](https://hrlpavan.github.io/hrl-international-website-/)** — *Founder, Managing Director & AI Systems Chief Architect*
 - Directing core systems architecture for high-efficiency GPU inference runtimes, combinatorial optimization solvers, zero-fee payment infrastructure, and enterprise media technology.
 - Designing low-overhead C++20/CUDA execution graphs and custom memory management primitives to maximize hardware utilization on modern accelerator architectures.
@@ -160,6 +164,7 @@ I operate on an **async-first, handbook-driven** workflow aligned with GitLab's 
 ## Connect & Verify
 
 - **Official Candidate Verification (HR & Hiring Teams):** [github.com/hrlpavan/pavan-kumar-s-identity-verification](https://github.com/hrlpavan/pavan-kumar-s-identity-verification) · [gitlab.com/hrlpavan/pavan-kumar-s-identity-verification](https://gitlab.com/hrlpavan/pavan-kumar-s-identity-verification)
+- **Valrend Platform:** [valrend.com](https://valrend.com) · [archive.valrend.com](https://archive.valrend.com) · [@valrendglobal](https://instagram.com/valrendglobal)
 - **Company Platform:** [hrlpavan.github.io/hrl-international-website-](https://hrlpavan.github.io/hrl-international-website-/)
 - **GitLab Contributor Dashboard:** [contributors.gitlab.com/users/hrlpavan](https://contributors.gitlab.com/users/hrlpavan)
 - **GitLab Profile:** [gitlab.com/hrlpavan](https://gitlab.com/hrlpavan)
