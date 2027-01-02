@@ -322,11 +322,11 @@ def render_svg(stats, dark=False, theme="blue", cc_key="contributionsCollection"
 
 
 def render_header_svg(stats, dark=False):
-    user = stats["data"]["user"]
-    cc = user["contributionsCollection"]
-    cal = cc["contributionCalendar"]
-    total_contrib = cal["totalContributions"]
-    active_streak, _, _ = compute_streaks(cal["weeks"])
+    # Pinned 2026 peak snapshot (re-update in April 2027).
+    # Keeps top profile pills accurate instead of dipping as the rolling 12M
+    # window shifts past early 2026.
+    total_contrib = 12382
+    active_streak = 149
 
     if dark:
         bg_base = "#0D080A"
@@ -402,7 +402,7 @@ def render_header_svg(stats, dark=False):
     <text x="138" y="143.5" font-size="12.5" font-weight="600" text-anchor="middle" fill="#FFFFFF">GitLab Level 4 · 11,371 pts</text>
 
     <rect x="246" y="122" width="166" height="34" rx="17" fill="{pill_fill}" stroke="{pill_stroke}" stroke-width="1"/>
-    <text x="329" y="143.5" font-size="12.5" font-weight="600" text-anchor="middle" fill="{ink_primary}">{active_streak}-Day Active Streak</text>
+    <text x="329" y="143.5" font-size="12.5" font-weight="600" text-anchor="middle" fill="{ink_primary}">{active_streak}-Day Peak · 2026</text>
 
     <rect x="424" y="122" width="218" height="34" rx="17" fill="{pill_fill}" stroke="{pill_stroke}" stroke-width="1"/>
     <text x="533" y="143.5" font-size="12.5" font-weight="600" text-anchor="middle" fill="{ink_primary}">GitLab Highlight · Oct 2026</text>
