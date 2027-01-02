@@ -16,6 +16,11 @@
       <stop offset="55%" stop-color="#D7002D"/>
       <stop offset="100%" stop-color="#9E0022"/>
     </linearGradient>
+    <linearGradient id="goldVerified" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFE066"/>
+      <stop offset="50%" stop-color="#F5B301"/>
+      <stop offset="100%" stop-color="#C47F00"/>
+    </linearGradient>
     <clipPath id="hClip"><rect width="980" height="196" rx="26"/></clipPath>
   </defs>
 
@@ -31,8 +36,11 @@
     <text x="42" y="92" font-size="32" font-weight="700" letter-spacing="-0.8" fill="#1D1618">Pavan Kumar S <tspan font-size="18" font-weight="500" fill="#6E5E62">@hrlpavan</tspan></text>
 
     <!-- Top Right Verified Capsule -->
-    <rect x="742" y="42" width="196" height="32" rx="16" fill="rgba(255, 255, 255, 0.86)" stroke="rgba(80, 0, 18, 0.08)" stroke-width="1"/>
-    <circle cx="760" cy="58" r="4.5" fill="#30D158"/>
+    <rect x="738" y="42" width="200" height="32" rx="16" fill="rgba(255, 255, 255, 0.86)" stroke="rgba(80, 0, 18, 0.08)" stroke-width="1"/>
+    <g transform="translate(750, 50) scale(0.667)">
+      <path d="M12 1.5l2.56 1.85 3.16-.03 1.01 3 2.54 1.89-.94 3.02.94 3.02-2.54 1.89-1.01 3-3.16-.03L12 22.5l-2.56-1.85-3.16.03-1.01-3-2.54-1.89.94-3.02-.94-3.02 2.54-1.89 1.01-3 3.16.03L12 1.5z" fill="url(#goldVerified)"/>
+      <path d="M8.4 12.4l2.4 2.4 5-5.2" fill="none" stroke="#1D1618" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
     <text x="772" y="62.5" font-size="12" font-weight="600" fill="#1D1618">Verified: Pavan Kumar S</text>
 
     <!-- Bottom Apple Liquid Glass Capsule Pills -->
@@ -46,6 +54,6 @@
     <text x="533" y="143.5" font-size="12.5" font-weight="600" text-anchor="middle" fill="#1D1618">GitLab Highlight · Oct 2026</text>
 
     <rect x="654" y="122" width="214" height="34" rx="17" fill="rgba(255, 255, 255, 0.86)" stroke="rgba(80, 0, 18, 0.08)" stroke-width="1"/>
-    <text x="761" y="143.5" font-size="12.5" font-weight="600" text-anchor="middle" fill="#1D1618">41 Merged MRs · 12,095 Contrib</text>
+    <text x="761" y="143.5" font-size="12.5" font-weight="600" text-anchor="middle" fill="#1D1618">41 Merged MRs · 12,096 Contrib</text>
   </g>
 </svg>
